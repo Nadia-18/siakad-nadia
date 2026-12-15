@@ -1,0 +1,13 @@
+   name: Build Image SIAKAD
+   on: [workflow_dispatch, push]
+   jobs:
+     build:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - name: Push ke ACR Malaysia West
+           run: |
+             docker login acrsiakadmwnadia.azurecr.io -u acrsiakadmwnadia -p ${{ secrets.ACR_PASS }}
+             docker build -t acrsiakadmwnadia.azurecr.io/siakad-api:v1 ./app
+             docker push acrsiakadmwnadia.azurecr.io/siakad-api:v1
+   
